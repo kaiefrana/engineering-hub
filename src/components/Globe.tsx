@@ -100,7 +100,7 @@ function sph(la: number, lo: number, r: number): [number, number, number] {
   return [Math.cos(lo) * c * r, Math.sin(la) * r, Math.sin(lo) * c * r];
 }
 
-export default function Globe({ className, style, arcs = 6, speed = 1 }: Props) {
+export default function Globe({ className, style, arcs = 0, speed = 1 }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const [hovered, setHovered] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -199,7 +199,7 @@ export default function Globe({ className, style, arcs = 6, speed = 1 }: Props) 
     lg.setAttribute("aT", f32(lt, 1));
     lg.setAttribute("aS", f32(ls, 1));
     const linkMat = mat(LINK_VERT, LINK_FRAG);
-    world.add(new THREE.LineSegments(lg, linkMat));
+    // links hidden
 
     const nf: number[] = [], nsd: number[] = [];
     np.forEach((p) => { nf.push(p[0], p[1], p[2]); nsd.push(R()); });
