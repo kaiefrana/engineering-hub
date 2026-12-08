@@ -1,7 +1,7 @@
 import "./globals.css";
 import Link from "next/link";
 import type { Metadata } from "next";
-export const metadata: Metadata = { title: { default: "Engineering Hub", template: "%s · Engineering Hub" }, description: "Robotics, AI and software projects, built in the open.", metadataBase: new URL(process.env.APP_URL ?? "http://localhost:3000"), alternates: { types: { "application/rss+xml": "/feed.xml" } } };
+export const metadata: Metadata = { title: { default: "KAIEF", template: "%s · KAIEF" }, description: "Robotics, AI and software projects, built in the open.", metadataBase: new URL(process.env.APP_URL ?? "http://localhost:3000"), alternates: { types: { "application/rss+xml": "/feed.xml" } } };
 const NAV = [["/", "Home"], ["/projects", "Projects"], ["/ai", "AI Lab"], ["/robotics", "Robotics Lab"], ["/work", "My Work"], ["/about", "About"]];
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <html lang="en"><body>
