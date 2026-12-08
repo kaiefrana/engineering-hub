@@ -243,7 +243,7 @@ export default function Globe({ className, style, arcs = 0, speed = 1 }: Props) 
     world.add(new THREE.Points(gg, mat(GLOW_VERT, GLOW_FRAG)));
 
     // 4. 3 Saturn-like Rings OUTSIDE the globe (RAD = 2.7 -> rings at 3.3, 3.6, 3.9)
-    const orbits: { pivot: THREE.Group; speed: number }[] = [];
+    const orbits: { tiltG: THREE.Group; pivot: THREE.Group; speed: number; idx: number }[] = [];
     [
       { r: 3.3, tilt: [1.18, 0.25, 0.1] as [number, number, number], sp: 0.48, op: 0.42, ms: 0.065, st: 0.4 },
       { r: 3.6, tilt: [1.34, -0.32, -0.18] as [number, number, number], sp: -0.34, op: 0.28, ms: 0.052, st: 2.5 },
@@ -267,7 +267,7 @@ export default function Globe({ className, style, arcs = 0, speed = 1 }: Props) 
       pivot.add(moon);
       tiltG.add(pivot);
       root.add(tiltG);
-      orbits.push({ pivot, speed: o.sp });
+      orbits.push({ tiltG, pivot, speed: o.sp, idx: orbits.length });
     });
 
     // Sizing
@@ -358,7 +358,7 @@ export default function Globe({ className, style, arcs = 0, speed = 1 }: Props) 
 
       core.rotation.y -= dt * 0.5;
       core.rotation.x += dt * 0.3;
-      orbits.forEach((o) => { o.pivot.rotation.z += dt * o.speed; });
+      orbits.forEach((o) => { o.pivot.rotation.z += dt * o.speed; o.tiltG.rotation.y += dt * (o.idx % 2 === 0 ? 0.22 : -0.18); o.tiltG.rotation.x += Math.sin(uni.uT.value * 0.6 + o.idx) * dt * 0.14; });
 
       (uni.uM.value as THREE.Vector3).set(live ? ptr.x * curHH * camera.aspect : 99, live ? ptr.y * curHH : 99, 0);
       const tgt = live ? Math.max(-RAD, Math.min(RAD, sm.y * RAD * 1.35)) : Math.sin(uni.uT.value * 0.7) * RAD * 0.95;
