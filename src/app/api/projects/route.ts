@@ -1,0 +1,3 @@
+import { prisma } from "@/lib/db";
+export async function GET(req: Request) { const q = new URL(req.url).searchParams, cat = q.get("category"), s = q.get("q");
+  return Response.json(await prisma.project.findMany({ where: { publication: "PUBLISHED", ...(cat ? { category: cat as any } : {}), ...(s ? { OR: [{ title: { contains: s, mode: "insensitive" } }, { summary: { contains: s, mode: "insensitive" } }, { tags: { has: s } }] } : {}) }, orderBy: [{ featured: "desc" }, { updatedAt: "desc" }], select: { slug: true, title: true, summary: true, category: true, status: true, featured: true, tags: true, coverUrl: true, updatedAt: true } })); }

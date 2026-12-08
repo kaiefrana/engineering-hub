@@ -1,0 +1,10 @@
+import { prisma } from "@/lib/db";
+import { guard } from "@/lib/api";
+import { uniqueSlug } from "@/lib/util";
+import { fetchReadme } from "@/lib/github";
+export const POST = guard(async (_req, { params }) => { const { id } = await params;
+  const r = await prisma.repo.findUniqueOrThrow({ where: { id } });
+  if (r.projectId) return Response.json({ error: "Already imported" }, { status: 409 });
+  const p = await prisma.project.create({ data: { slug: await uniqueSlug(r.name), title: r.name, summary: r.description ?? "", body: await fetchReadme(r.fullName), category: "SOFTWARE", source: "GITHUB", publication: "DRAFT", tags: [r.language, ...r.topics].filter(Boolean) as string[], githubUrl: r.url } });
+  await prisma.repo.update({ where: { id }, data: { projectId: p.id } });
+  return Response.json(p, { status: 201 }); });

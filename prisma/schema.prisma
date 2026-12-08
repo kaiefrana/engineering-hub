@@ -1,0 +1,122 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Category {
+  ROBOTICS
+  AI
+  MECHANICAL
+  SOFTWARE
+  WEB
+  ELECTRONICS
+  RESEARCH
+}
+
+enum Status {
+  PLANNED
+  ONGOING
+  COMPLETED
+}
+
+enum Publication {
+  DRAFT
+  PUBLISHED
+}
+
+enum Source {
+  MANUAL
+  GITHUB
+}
+
+model Project {
+  id          String      @id @default(cuid())
+  slug        String      @unique
+  title       String
+  summary     String      @default("")
+  body        String      @default("")
+  category    Category
+  status      Status      @default(ONGOING)
+  publication Publication @default(DRAFT)
+  featured    Boolean     @default(false)
+  source      Source      @default(MANUAL)
+  tags        String[]
+  coverUrl    String?
+  media       Json        @default("[]")
+  githubUrl   String?
+  liveUrl     String?
+  repo        Repo?
+  updates     Update[]
+  publishedAt DateTime?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([publication, category])
+}
+
+model Update {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title     String
+  body      String   @default("")
+  createdAt DateTime @default(now())
+}
+
+model Repo {
+  id          String   @id @default(cuid())
+  githubId    Int      @unique
+  name        String
+  fullName    String
+  description String?
+  language    String?
+  stars       Int      @default(0)
+  url         String
+  topics      String[]
+  pushedAt    DateTime
+  visible     Boolean  @default(false)
+  syncedAt    DateTime @updatedAt
+  projectId   String?  @unique
+  project     Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+}
+
+model Account {
+  id        String   @id @default(cuid())
+  githubId  Int      @unique
+  login     String
+  avatarUrl String
+  tokenEnc  String
+  createdAt DateTime @default(now())
+}
+
+model Activity {
+  id            String   @id @default(cuid())
+  type          String
+  message       String
+  url           String?
+  githubEventId String?  @unique
+  occurredAt    DateTime @default(now())
+}
+
+model Profile {
+  id          String   @id @default("me")
+  name        String   @default("")
+  headline    String   @default("Code, robots & AI that grow.")
+  intro       String   @default("")
+  bio         String   @default("")
+  email       String?
+  xUrl        String?
+  linkedinUrl String?
+  updatedAt   DateTime @updatedAt
+}
+
+model RateLimit {
+  key     String   @id
+  count   Int
+  resetAt DateTime
+}

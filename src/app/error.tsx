@@ -1,0 +1,2 @@
+"use client";
+export default function Err({ reset }: { error: Error; reset: () => void }) { return <div className="wrap page"><p className="m acc">error</p><h1 style={{ marginTop: 12 }}>Something broke.</h1><p className="lead">It’s been logged. Try again, and check the database connection if it keeps happening.</p><p style={{ marginTop: 28 }}><button className="b pri" onClick={reset}>Try again</button></p></div>; }
