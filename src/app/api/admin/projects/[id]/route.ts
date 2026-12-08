@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/db";
-import { guard } from "@/lib/api";
+import { guard, projectInput } from "@/lib/api";
 import { projectInput } from "../route";
 import { removeUnused, urlsOf } from "@/lib/supabase";
 export const PATCH = guard(async (req, { params }) => { const { id } = await params; const d = projectInput.partial().parse(await req.json());

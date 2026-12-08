@@ -9,5 +9,5 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <nav className="nav" aria-label="Primary">{NAV.map(([h, l]) => <Link key={h} href={h}>{l}</Link>)}</nav>
       <form className="sbox" action="/search"><input name="q" placeholder="search…" aria-label="Search" /></form></div></header>
     <main>{children}</main>
-    <footer className="f m"><div className="wrap"><span>Built in the open.</span><Link href="/admin">admin</Link></div></footer></body></html>;
+    <footer className="f m"><div className="wrap"><span>Built in the open.</span><span>© 2026 KAIEF</span></div></footer></body></html>;
 }
