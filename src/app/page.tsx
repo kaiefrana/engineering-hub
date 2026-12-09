@@ -9,7 +9,7 @@ import Charts from "@/components/Charts";
 import { getProfile, getOwner } from "@/lib/profile";
 import { Grid, RepoRow, Empty } from "@/components/ui";
 
-export const revalidate = 60;
+export const revalidate = 30;
 
 export default async function Home() {
   const [featured, recent, repos, activity, total, done, ongoing, repoCount] = await Promise.all([
@@ -87,7 +87,7 @@ export default async function Home() {
           <Link className="m acc" href="/projects">All projects →</Link>
         </div>
         <SectionAnim kind="mesh" tag="Architecture · Selected Builds" label="NEURAL MESH" />
-        <Grid items={featured} />
+        {featured.length > 0 && <Grid items={featured} />}
       </section>
 
       <section className="sec">
@@ -105,7 +105,7 @@ export default async function Home() {
             </Link>
           ))
         ) : (
-          <Empty>Publish a project from the admin to see it here.</Empty>
+          null
         )}
       </section>
 
@@ -117,7 +117,7 @@ export default async function Home() {
         {repos.length ? (
           repos.map((r) => <RepoRow key={r.id} r={r} />)
         ) : (
-          <Empty>No repositories are marked visible yet.</Empty>
+          null
         )}
         {activity.length > 0 && (
           <div style={{ marginTop: 40 }}>
