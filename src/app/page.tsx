@@ -3,20 +3,20 @@ import { prisma } from "@/lib/db";
 import { listProjects, visibleRepos } from "@/lib/queries";
 import { fmt, CAT } from "@/lib/cat";
 import Globe from "@/components/Globe";
-import SectionAnim from "@/components/SectionAnim";
 import Owner from "@/components/Owner";
 import Charts from "@/components/Charts";
+import SectionAnim from "@/components/SectionAnim";
 import { getProfile, getOwner } from "@/lib/profile";
-import { Grid, RepoRow, Empty } from "@/components/ui";
+import { Grid, RepoRow } from "@/components/ui";
 
-export const revalidate = 30;
+export const revalidate = 0;
 
 export default async function Home() {
-  const [featured, recent, repos, activity, total, done, ongoing, repoCount] = await Promise.all([
+  const [featuredRaw, recent, repos, activityRaw, total, done, ongoing, repoCount] = await Promise.all([
     listProjects({ featured: true }, 3),
     prisma.project.findMany({ where: { publication: "PUBLISHED" }, orderBy: { publishedAt: "desc" }, take: 4 }),
     visibleRepos(5),
-    prisma.activity.findMany({ orderBy: { occurredAt: "desc" }, take: 6 }),
+    prisma.activity.findMany({ orderBy: { occurredAt: "desc" }, take: 25 }),
     prisma.project.count({ where: { publication: "PUBLISHED" } }),
     prisma.project.count({ where: { publication: "PUBLISHED", status: "COMPLETED" } }),
     prisma.project.count({ where: { publication: "PUBLISHED", status: "ONGOING" } }),
@@ -33,6 +33,30 @@ export default async function Home() {
   const top = (d: { name: string; count: number }[]) => d.sort((a, b) => b.count - a.count).slice(0, 6);
   const langs = top(lg.map((x: any) => ({ name: x.language ?? "Other", count: x._count._all })));
   const cats = top(ct.map((x: any) => ({ name: CAT[x.category as keyof typeof CAT], count: x._count._all })));
+
+  // Fallback to latest published projects if none are explicitly marked featured
+  const featured = featuredRaw.length > 0 ? featuredRaw : recent.slice(0, 3);
+
+  // Filter out counter cards that currently have 0 value
+  const stats = (
+    [
+      [total, "Projects published"],
+      [done, "Completed"],
+      [ongoing, "Ongoing"],
+      [repoCount, "Public repos"],
+    ] as [number, string][]
+  ).filter(([n]) => n > 0);
+
+  // Deduplicate repeated activity messages (e.g. "Published 3d", "Published kaiefrana")
+  const seenMsg = new Set<string>();
+  const activity = activityRaw
+    .filter((a) => {
+      const key = a.message.trim().toLowerCase();
+      if (seenMsg.has(key)) return false;
+      seenMsg.add(key);
+      return true;
+    })
+    .slice(0, 6);
 
   return (
     <div className="wrap">
@@ -56,19 +80,16 @@ export default async function Home() {
           <Globe />
         </div>
 
-        <div className="hero-right">
-          {[
-            [total, "Projects published"],
-            [done, "Completed"],
-            [ongoing, "Ongoing"],
-            [repoCount, "Public repos"],
-          ].map(([n, l]) => (
-            <div key={l as string} className="hero-stat">
-              <span className="lbl">{l}</span>
-              <b>{n}</b>
-            </div>
-          ))}
-        </div>
+        {stats.length > 0 && (
+          <div className="hero-right">
+            {stats.map(([n, l]) => (
+              <div key={l} className="hero-stat">
+                <span className="lbl">{l}</span>
+                <b>{n}</b>
+              </div>
+            ))}
+          </div>
+        )}
 
         <div className="discover-bar">
           <span>DISCOVER</span>
@@ -96,17 +117,7 @@ export default async function Home() {
           <Link className="m acc" href="/work">My work →</Link>
         </div>
         <SectionAnim kind="wave" tag="Field Notes · Live Log" label="TELEMETRY" />
-        {recent.length ? (
-          recent.map((p) => (
-            <Link key={p.id} href={`/projects/${p.slug}`} className="row">
-              <span className="m dim">{fmt(p.publishedAt)}</span>
-              <span>{p.title}</span>
-              <span className="m acc">{p.status.toLowerCase()}</span>
-            </Link>
-          ))
-        ) : (
-          null
-        )}
+        {recent.length > 0 && <Grid items={recent} />}
       </section>
 
       <section className="sec" style={{ marginBottom: 90 }}>
@@ -114,11 +125,7 @@ export default async function Home() {
           <h2>From GitHub</h2>
         </div>
         <SectionAnim kind="stream" tag="Open Source · Synced" label="COMMIT STREAM" />
-        {repos.length ? (
-          repos.map((r) => <RepoRow key={r.id} r={r} />)
-        ) : (
-          null
-        )}
+        {repos.length > 0 && repos.map((r) => <RepoRow key={r.id} r={r} />)}
         {activity.length > 0 && (
           <div style={{ marginTop: 40 }}>
             <p className="m dim" style={{ marginBottom: 14 }}>RECENT ACTIVITY</p>
@@ -143,4 +150,3 @@ export default async function Home() {
     </div>
   );
 }
-
