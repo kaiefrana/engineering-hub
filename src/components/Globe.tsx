@@ -199,7 +199,7 @@ export default function Globe({ className, style, arcs = 0, speed = 1 }: Props) 
     lg.setAttribute("aT", f32(lt, 1));
     lg.setAttribute("aS", f32(ls, 1));
     const linkMat = mat(LINK_VERT, LINK_FRAG);
-    // links hidden
+    world.add(new THREE.LineSegments(lg, linkMat));
 
     const nf: number[] = [], nsd: number[] = [];
     np.forEach((p) => { nf.push(p[0], p[1], p[2]); nsd.push(R()); });
