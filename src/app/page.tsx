@@ -135,14 +135,14 @@ export default async function Home() {
 
       <Charts langs={langs} cats={cats} />
 
-      {featured.length > 0 && (
+      {true && (
         <section className="sec">
           <div className="sech">
             <h2>Featured</h2>
             <Link className="m acc" href="/projects">All projects →</Link>
           </div>
           <SectionAnim kind="mesh" tag="Architecture · Selected Builds" label="NEURAL MESH" />
-          <Grid items={featured} />
+          {featured.length > 0 ? <Grid items={featured} /> : <div style={{border:"1px dashed rgba(220,235,205,.22)",borderRadius:16,padding:"32px 24px",textAlign:"center",background:"rgba(22,27,21,.45)"}}><span className="m dim" style={{letterSpacing:".08em"}}>NONE · No featured builds highlighted yet.</span></div>}
         </section>
       )}
 
