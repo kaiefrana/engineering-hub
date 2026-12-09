@@ -86,3 +86,16 @@ fieldset{border:1px solid var(--line);padding:16px;display:grid;gap:10px}.mrow{d
 .md code{font:14px var(--mono);background:var(--bg2);padding:1px 6px;border:1px solid var(--line)}.md pre{background:var(--bg2);border:1px solid var(--line);padding:14px;overflow-x:auto;margin-bottom:1.1em}.md pre code{background:none;border:0;padding:0}
 .md table{width:100%;border-collapse:collapse;margin-bottom:1.1em}.md th,.md td{border:1px solid var(--line);padding:8px 10px;text-align:left;font-size:15px}
 .md blockquote{border-left:2px solid var(--acc);padding-left:14px;color:var(--dim);margin-bottom:1.1em}.md img{max-width:100%;border:1px solid var(--line)}
+  
+@property --border-angle{syntax:"<angle>";inherits:false;initial-value:0deg} .hero-stat,.btn,.stats>div,.card,.owner,.chart,.side{position:relative;border:1.5px solid transparent!important;background-clip:padding-box,border-box!important;background-origin:padding-box,border-box!important;animation:spin-border 4s linear infinite} .hero-stat,.stats>div,.owner,.chart,.side{background-image:linear-gradient(#161a13,#161a13),conic-gradient(from var(--border-angle),rgba(220,235,205,.14) 72%,var(--acc) 88%,#fff 94%,rgba(220,235,205,.14) 100%)!important} .card{background-image:linear-gradient(#181d15,#181d15),conic-gradient(from var(--border-angle),rgba(220,235,205,.14) 72%,var(--acc) 88%,#fff 94%,rgba(220,235,205,.14) 100%)!important} .btn{background-image:linear-gradient(#181c14,#181c14),conic-gradient(from var(--border-angle),rgba(220,235,205,.25) 70%,var(--acc) 88%,#fff 95%,rgba(220,235,205,.25) 100%)!important} .btn:hover{background-image:linear-gradient(var(--acc),var(--acc)),conic-gradient(from var(--border-angle),var(--acc),#fff,var(--acc))!important;color:#181c14} @keyframes spin-border{to{--border-angle:360deg}} 
+
+/* Ambient Glow & Smooth Float/Hover Motion for All Boxes & Buttons */
+@keyframes boxBreathe{0%,100%{transform:translateY(0);box-shadow:0 8px 26px rgba(0,0,0,.35),0 0 18px rgba(163,201,135,.14);border-color:rgba(185,232,130,.28)}50%{transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.45),0 0 32px rgba(185,232,130,.36);border-color:rgba(185,232,130,.65)}}
+@keyframes btnGlow{0%,100%{box-shadow:0 0 14px rgba(163,201,135,.16);border-color:rgba(185,232,130,.32)}50%{box-shadow:0 0 26px rgba(185,232,130,.42);border-color:rgba(185,232,130,.72)}}
+.hero-stat,.stats>div,.owner,.chart,.card{animation:boxBreathe 4.2s ease-in-out infinite;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease !important}
+.hero-stat:nth-child(2),.card:nth-child(2){animation-delay:.9s}
+.hero-stat:nth-child(3),.card:nth-child(3){animation-delay:1.8s}
+.hero-stat:nth-child(4),.card:nth-child(4){animation-delay:2.7s}
+.hero-stat:hover,.stats>div:hover,.owner:hover,.chart:hover,.card:hover{transform:translateY(-7px) scale(1.02) !important;border-color:#c8f593 !important;box-shadow:0 20px 44px rgba(0,0,0,.5),0 0 36px rgba(185,232,130,.45) !important}
+.btn{animation:btnGlow 3.6s ease-in-out infinite;transition:transform .25s ease,box-shadow .25s ease,background .25s ease !important}
+.btn:hover{transform:translateY(-3px) scale(1.04) !important;box-shadow:0 10px 28px rgba(185,232,130,.48) !important}
