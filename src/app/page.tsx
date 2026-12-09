@@ -45,7 +45,7 @@ export default async function Home() {
       [ongoing, "Ongoing"],
       [repoCount, "Public repos"],
     ] as [number, string][]
-  ).filter(([n]) => n > 0);
+  );
 
   // Deduplicate repeated activity messages (e.g. "Published 3d", "Published kaiefrana")
   const seenMsg = new Set<string>();
