@@ -5,14 +5,14 @@ import { fmt, CAT } from "@/lib/cat";
 import Globe from "@/components/Globe";
 import Owner from "@/components/Owner";
 import Charts from "@/components/Charts";
-import SectionAnim from "@/components/SectionAnim";
+import SkillMatrix from "@/components/SkillMatrix";
 import { getProfile, getOwner } from "@/lib/profile";
 import { Grid, RepoRow } from "@/components/ui";
 
 export const revalidate = 0;
 
 export default async function Home() {
-  const [featuredRaw, recent, repos, activityRaw, total, done, ongoing, repoCount] = await Promise.all([
+  const [featuredRaw, recent, repos, activityRaw, total, done, ongoing, repoCount, allPublished] = await Promise.all([
     listProjects({ featured: true }, 3),
     prisma.project.findMany({ where: { publication: "PUBLISHED" }, orderBy: { publishedAt: "desc" }, take: 4 }),
     visibleRepos(5),
@@ -21,6 +21,7 @@ export default async function Home() {
     prisma.project.count({ where: { publication: "PUBLISHED", status: "COMPLETED" } }),
     prisma.project.count({ where: { publication: "PUBLISHED", status: "ONGOING" } }),
     prisma.repo.count({ where: { visible: true } }),
+    prisma.project.findMany({ where: { publication: "PUBLISHED" }, select: { category: true, tags: true } }),
   ]);
 
   const [profile, owner, lg, ct] = await Promise.all([
@@ -34,20 +35,50 @@ export default async function Home() {
   const langs = top(lg.map((x: any) => ({ name: x.language ?? "Other", count: x._count._all })));
   const cats = top(ct.map((x: any) => ({ name: CAT[x.category as keyof typeof CAT], count: x._count._all })));
 
-  // Fallback to latest published projects if none are explicitly marked featured
+  // Domain counts with direct lab links
+  const domainLinks: Record<string, string> = {
+    AI: "/ai",
+    ROBOTICS: "/robotics",
+    MECHANICAL: "/robotics",
+    ELECTRONICS: "/robotics",
+    SOFTWARE: "/projects?cat=SOFTWARE",
+  };
+  const domains = ct
+    .map((x: any) => ({
+      name: CAT[x.category as keyof typeof CAT] ?? x.category,
+      count: x._count._all,
+      href: domainLinks[x.category] || "/projects",
+    }))
+    .sort((a, b) => b.count - a.count);
+
+  // Combine project tags (e.g. C, C++, Python) + GitHub repo languages
+  const techMap = new Map<string, { name: string; count: number }>();
+  allPublished.forEach((p) => {
+    p.tags.forEach((rawTag) => {
+      const label = rawTag.trim();
+      if (!label) return;
+      const key = label.toLowerCase();
+      const cur = techMap.get(key);
+      techMap.set(key, { name: cur ? cur.name : label, count: (cur?.count ?? 0) + 1 });
+    });
+  });
+  lg.forEach((x: any) => {
+    if (!x.language) return;
+    const key = x.language.toLowerCase();
+    const cur = techMap.get(key);
+    techMap.set(key, { name: cur ? cur.name : x.language, count: (cur?.count ?? 0) + x._count._all });
+  });
+  const techs = Array.from(techMap.values()).sort((a, b) => b.count - a.count).slice(0, 12);
+
   const featured = featuredRaw.length > 0 ? featuredRaw : recent.slice(0, 3);
 
-  // Filter out counter cards that currently have 0 value
-  const stats = (
-    [
-      [total, "Projects published"],
-      [done, "Completed"],
-      [ongoing, "Ongoing"],
-      [repoCount, "Public repos"],
-    ] as [number, string][]
-  );
+  const stats: [number, string][] = [
+    [total, "Projects published"],
+    [done, "Completed"],
+    [ongoing, "Ongoing"],
+    [repoCount, "Public repos"],
+  ];
 
-  // Deduplicate repeated activity messages (e.g. "Published 3d", "Published kaiefrana")
   const seenMsg = new Set<string>();
   const activity = activityRaw
     .filter((a) => {
@@ -80,16 +111,14 @@ export default async function Home() {
           <Globe />
         </div>
 
-        {stats.length > 0 && (
-          <div className="hero-right">
-            {stats.map(([n, l]) => (
-              <div key={l} className="hero-stat">
-                <span className="lbl">{l}</span>
-                <b>{n}</b>
-              </div>
-            ))}
-          </div>
-        )}
+        <div className="hero-right">
+          {stats.map(([n, l]) => (
+            <div key={l} className="hero-stat">
+              <span className="lbl">{l}</span>
+              <b>{n}</b>
+            </div>
+          ))}
+        </div>
 
         <div className="discover-bar">
           <span>DISCOVER</span>
@@ -100,53 +129,59 @@ export default async function Home() {
       <div style={{ marginTop: 36 }}>
         <Owner owner={owner} profile={profile} />
       </div>
+
+      <SkillMatrix domains={domains} techs={techs} />
+
       <Charts langs={langs} cats={cats} />
 
-      <section className="sec">
-        <div className="sech">
-          <h2>Featured</h2>
-          <Link className="m acc" href="/projects">All projects →</Link>
-        </div>
-        <SectionAnim kind="mesh" tag="Architecture · Selected Builds" label="NEURAL MESH" />
-        {featured.length > 0 && <Grid items={featured} />}
-      </section>
-
-      <section className="sec">
-        <div className="sech">
-          <h2>Recently published</h2>
-          <Link className="m acc" href="/work">My work →</Link>
-        </div>
-        <SectionAnim kind="wave" tag="Field Notes · Live Log" label="TELEMETRY" />
-        {recent.length > 0 && <Grid items={recent} />}
-      </section>
-
-      <section className="sec" style={{ marginBottom: 90 }}>
-        <div className="sech">
-          <h2>From GitHub</h2>
-        </div>
-        <SectionAnim kind="stream" tag="Open Source · Synced" label="COMMIT STREAM" />
-        {repos.length > 0 && repos.map((r) => <RepoRow key={r.id} r={r} />)}
-        {activity.length > 0 && (
-          <div style={{ marginTop: 40 }}>
-            <p className="m dim" style={{ marginBottom: 14 }}>RECENT ACTIVITY</p>
-            <div className="tl">
-              {activity.map((a) => (
-                <div key={a.id}>
-                  <span className="m dim">{fmt(a.occurredAt)}</span>
-                  <br />
-                  {a.url ? (
-                    <a href={a.url} target={a.url.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">
-                      {a.message}
-                    </a>
-                  ) : (
-                    a.message
-                  )}
-                </div>
-              ))}
-            </div>
+      {featured.length > 0 && (
+        <section className="sec">
+          <div className="sech">
+            <h2>Featured</h2>
+            <Link className="m acc" href="/projects">All projects →</Link>
           </div>
-        )}
-      </section>
+          <Grid items={featured} />
+        </section>
+      )}
+
+      {recent.length > 0 && (
+        <section className="sec">
+          <div className="sech">
+            <h2>Recently published</h2>
+            <Link className="m acc" href="/work">My work →</Link>
+          </div>
+          <Grid items={recent} />
+        </section>
+      )}
+
+      {(repos.length > 0 || activity.length > 0) && (
+        <section className="sec" style={{ marginBottom: 90 }}>
+          <div className="sech">
+            <h2>From GitHub</h2>
+          </div>
+          {repos.length > 0 && repos.map((r) => <RepoRow key={r.id} r={r} />)}
+          {activity.length > 0 && (
+            <div style={{ marginTop: repos.length > 0 ? 40 : 0 }}>
+              <p className="m dim" style={{ marginBottom: 14 }}>RECENT ACTIVITY</p>
+              <div className="tl">
+                {activity.map((a) => (
+                  <div key={a.id}>
+                    <span className="m dim">{fmt(a.occurredAt)}</span>
+                    <br />
+                    {a.url ? (
+                      <a href={a.url} target={a.url.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">
+                        {a.message}
+                      </a>
+                    ) : (
+                      a.message
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
     </div>
   );
 }
