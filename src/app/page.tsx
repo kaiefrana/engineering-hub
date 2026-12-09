@@ -5,6 +5,7 @@ import { fmt, CAT } from "@/lib/cat";
 import Globe from "@/components/Globe";
 import Owner from "@/components/Owner";
 import Charts from "@/components/Charts";
+import SectionAnim from "@/components/SectionAnim";
 import SkillMatrix from "@/components/SkillMatrix";
 import { getProfile, getOwner } from "@/lib/profile";
 import { Grid, RepoRow } from "@/components/ui";
@@ -140,6 +141,7 @@ export default async function Home() {
             <h2>Featured</h2>
             <Link className="m acc" href="/projects">All projects →</Link>
           </div>
+          <SectionAnim kind="mesh" tag="Architecture · Selected Builds" label="NEURAL MESH" />
           <Grid items={featured} />
         </section>
       )}
@@ -150,15 +152,18 @@ export default async function Home() {
             <h2>Recently published</h2>
             <Link className="m acc" href="/work">My work →</Link>
           </div>
+          <SectionAnim kind="wave" tag="Field Notes · Live Log" label="TELEMETRY" />
           <Grid items={recent} />
         </section>
       )}
 
-      {(repos.length > 0 || activity.length > 0) && (
+      {true && (
         <section className="sec" style={{ marginBottom: 90 }}>
           <div className="sech">
             <h2>From GitHub</h2>
+            <a className="m acc" href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
           </div>
+          <SectionAnim kind="stream" tag="Open Source · Synced" label="COMMIT STREAM" />
           {repos.length > 0 && repos.map((r) => <RepoRow key={r.id} r={r} />)}
           {activity.length > 0 && (
             <div style={{ marginTop: repos.length > 0 ? 40 : 0 }}>
