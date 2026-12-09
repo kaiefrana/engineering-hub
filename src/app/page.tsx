@@ -71,7 +71,7 @@ export default async function Home() {
   });
   const techs = Array.from(techMap.values()).sort((a, b) => b.count - a.count).slice(0, 12);
 
-  const featured = featuredRaw.length > 0 ? featuredRaw : recent.slice(0, 3);
+  const featured = featuredRaw;
 
   const stats: [number, string][] = [
     [total, "Projects published"],
