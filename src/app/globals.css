@@ -8,12 +8,12 @@ h1,h2,h3{font-weight:400;letter-spacing:-.015em;line-height:1.05}h1{font-size:cl
 .lead{font-size:18px;color:var(--dim);max-width:44ch;margin-top:18px;line-height:1.55}
 
 /* Floating Pill Navbar */
-header.top{position:sticky;top:14px;z-index:30;display:flex;justify-content:center;pointer-events:none;padding:0 16px;margin-bottom:8px}
-header.top .wrap{pointer-events:auto;width:auto;max-width:100%;margin:0;display:inline-flex;align-items:center;gap:6px;height:48px;padding:6px 10px;background:rgba(28,33,24,.78);backdrop-filter:blur(14px);border:1px solid var(--line2);border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
-.brand{font:11px var(--mono);letter-spacing:.1em;padding:6px 12px;border-radius:999px;background:rgba(220,235,205,.08);color:var(--ink);margin-right:4px}.brand b{color:var(--acc);font-weight:400}
-.nav{display:flex;align-items:center;gap:3px}.nav a{font:11px var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:7px 13px;border-radius:99px;color:var(--dim);transition:.2s}.nav a:hover{color:#181c14;background:var(--ink)}
-.sbox input{font:11px var(--mono);background:rgba(16,20,14,.55);border:1px solid var(--line);border-radius:99px;color:var(--ink);padding:6px 13px;width:130px;outline:0;transition:.2s}.sbox input:focus{border-color:var(--acc);width:165px}
-@media(max-width:860px){header.top{top:8px}header.top .wrap{flex-wrap:wrap;height:auto;border-radius:20px;padding:8px 12px;justify-content:center}.nav{order:3;width:100%;overflow-x:auto;justify-content:center}.sbox input{width:110px}}
+header.top{position:sticky;top:16px;z-index:30;display:flex;justify-content:center;pointer-events:none;padding:0 20px;margin-bottom:12px}
+header.top .wrap{pointer-events:auto;width:auto;max-width:100%;margin:0;display:inline-flex;align-items:center;gap:10px;height:56px;padding:7px 14px;background:rgba(24,29,21,.84);backdrop-filter:blur(18px);border:1px solid rgba(220,235,205,.2);border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.42)}
+.brand{font:500 13px var(--mono);letter-spacing:.1em;padding:8px 15px;border-radius:999px;background:rgba(185,232,130,.1);border:1px solid rgba(185,232,130,.22);color:#f0eee6;margin-right:4px;transition:.2s}.brand:hover{border-color:var(--acc)}.brand b{color:var(--acc);font-weight:600}
+.nav{display:flex;align-items:center;gap:4px}.nav a{font:500 13px var(--mono);letter-spacing:.03em;text-transform:none;padding:8px 15px;border-radius:999px;color:rgba(240,238,230,.76);transition:all .2s ease}.nav a:hover{color:#c8f593;background:rgba(185,232,130,.14)}
+.sbox input{font:400 12.5px var(--mono);background:rgba(14,18,13,.65);border:1px solid rgba(220,235,205,.16);border-radius:999px;color:var(--ink);padding:8px 15px;width:172px;outline:0;transition:all .22s ease}.sbox input:focus{border-color:var(--acc);background:rgba(14,18,13,.9);width:210px}
+@media(max-width:920px){header.top{top:10px}header.top .wrap{flex-wrap:wrap;height:auto;border-radius:20px;padding:10px 14px;justify-content:center}.nav{order:3;width:100%;overflow-x:auto;justify-content:center}.sbox input{width:140px}}
 
 footer.f{border-top:1px solid var(--line);padding:28px 0;color:var(--dim)}footer.f .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
