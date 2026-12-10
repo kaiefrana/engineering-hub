@@ -17,8 +17,10 @@ export async function syncGithub() {
   await prisma.repo.deleteMany({ where: { githubId: { notIn: all.map(r => r.id) } } });
   for (const r of await prisma.repo.findMany({ where: { projectId: { not: null } } })) await prisma.project.update({ where: { id: r.projectId! }, data: { githubUrl: r.url } });
   let events = 0;
+  try {
   for (const e of await gh(`/users/${acc.login}/events/public?per_page=30`, token)) { const m = eventMsg(e); if (!m) continue;
     await prisma.activity.upsert({ where: { githubEventId: e.id }, create: { type: "github", message: m, url: `https://github.com/${e.repo.name}`, githubEventId: e.id, occurredAt: new Date(e.created_at) }, update: {} }); events++; }
+    } catch {}
   return { repos: all.length, events };
 }
 
