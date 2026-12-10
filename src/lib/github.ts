@@ -10,7 +10,7 @@ const eventMsg = (e: any) => e.type === "PushEvent" ? `Pushed to ${e.repo.name}`
 /** Pulls all PUBLIC repos you own, upserts them, drops ones deleted/made private, refreshes linked projects, stores recent activity. */
 export async function syncGithub() {
   const acc = await prisma.account.findFirst(); if (!acc) throw new Error("GitHub not connected");
-  const token = dec(acc.tokenEnc), all: any[] = [];
+  let token = ""; try { token = dec(acc.tokenEnc); } catch { throw new Error("Please sign out and sign in with GitHub again"); } const all: any[] = [];
   for (let p = 1; p <= 10; p++) { const page = await gh(`/user/repos?visibility=public&affiliation=owner&per_page=100&sort=updated&page=${p}`, token); all.push(...page); if (page.length < 100) break; }
   for (const r of all) { const d = { name: r.name, fullName: r.full_name, description: r.description, language: r.language, stars: r.stargazers_count, url: r.html_url, topics: r.topics ?? [], pushedAt: new Date(r.pushed_at) };
     await prisma.repo.upsert({ where: { githubId: r.id }, create: { githubId: r.id, ...d }, update: d }); }
