@@ -124,7 +124,7 @@ export default function Globe({ className, style, arcs = 0, speed = 1 }: Props) 
     renderer.setPixelRatio(DPR);
     renderer.setClearColor(0x000000, 0);
     const canvas = renderer.domElement;
-    canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none";
+    canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y";
     el.appendChild(canvas);
 
     const scene = new THREE.Scene();

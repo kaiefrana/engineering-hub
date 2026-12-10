@@ -80,9 +80,11 @@ export default async function Home() {
     [repoCount, "Public repos"],
   ];
 
+  const visibleUrls = new Set(repos.map(r => r.url.toLowerCase()));
   const seenMsg = new Set<string>();
   const activity = activityRaw
     .filter((a) => {
+      if (a.type === "github" && a.url && !visibleUrls.has(a.url.toLowerCase())) return false;
       const key = a.message.trim().toLowerCase();
       if (seenMsg.has(key)) return false;
       seenMsg.add(key);
