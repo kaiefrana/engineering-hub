@@ -114,3 +114,7 @@ header.top .wrap::after{content:"";position:absolute;bottom:0;left:-40%;width:40
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important}
 }
+
+/* Eliminate pre-intro flash */
+html,body{background:#1e251b !important}
+html:not(.kaief-ready):not(.kaief-seen) header,html:not(.kaief-ready):not(.kaief-seen) main,html:not(.kaief-ready):not(.kaief-seen) footer{opacity:0 !important}

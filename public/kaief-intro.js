@@ -4,7 +4,7 @@
   if (!always) {
     if (location.pathname.indexOf('/admin') === 0) return;
     try {
-      if (sessionStorage.getItem('kaiefIntro')) return;
+      if (sessionStorage.getItem('kaiefIntro')) { document.documentElement.classList.add('kaief-seen'); return; } if(false) return;
       sessionStorage.setItem('kaiefIntro', '1');
     } catch (e) {}
   }
@@ -22,7 +22,7 @@
     '#kaief-intro p{left:24px;color:#b5e08a}#kaief-intro button{right:20px;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:8px 18px;border-radius:99px;border:1px solid #4a5340;background:none;color:#ecece0;cursor:pointer}</style>' +
     '<canvas></canvas><div class="t">Welcome to my lab<small>Where code learns to move.</small></div><p></p><button>Skip</button>';
   var root = document.documentElement;
-  root.appendChild(el);
+  root.appendChild(el); root.classList.add("kaief-ready");
   var oldOverflow = root.style.overflow;
   root.style.overflow = 'hidden';
 
