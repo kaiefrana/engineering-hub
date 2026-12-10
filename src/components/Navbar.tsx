@@ -170,7 +170,7 @@ export default function Navbar({ projects = [] }: { projects?: SearchProject[] }
           </div>
 
           {searchOpen && (
-            <div style={{ width: "min(560px, 92vw)", marginTop: 10, background: "rgba(24,30,22,.96)", backdropFilter: "blur(18px)", border: "1px solid rgba(185,232,130,.32)", borderRadius: 18, boxShadow: "0 24px 60px rgba(0,0,0,.65)", padding: 12, maxHeight: "65vh", overflowY: "auto" }}>
+            <div style={{ position: "absolute", top: "calc(100% + 10px)", left: "50%", transform: "translateX(-50%)", width: "min(560px, 92vw)", zIndex: 50, background: "rgba(24,30,22,.96)", backdropFilter: "blur(18px)", border: "1px solid rgba(185,232,130,.32)", borderRadius: 18, boxShadow: "0 24px 60px rgba(0,0,0,.65)", padding: 12, maxHeight: "65vh", overflowY: "auto" }}>
               {!hasResults ? (
                 <div style={{ padding: "26px 16px", textAlign: "center" }}>
                   <p className="m" style={{ color: "#ff9b9b", fontSize: 13 }}>NOT FOUND · No matching projects or pages for “{q.trim()}”</p>
