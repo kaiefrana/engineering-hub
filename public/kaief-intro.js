@@ -1,4 +1,3 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>KAIEF intro preview</title><body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#1e251b;color:#ecece0;font-family:ui-monospace,monospace"><button onclick="location.reload()" style="padding:10px 22px;border-radius:99px;border:1px solid #b5e08a;background:none;color:inherit;cursor:pointer">Replay intro</button><script>window.KAIEF_INTRO_ALWAYS=true</script><script>
 /* KAIEF intro: circuit chip -> neural net -> command-key emblem. Esc / Skip closes it. */
 (function () {
   var always = window.KAIEF_INTRO_ALWAYS;
@@ -343,4 +342,3 @@
   }
   requestAnimationFrame(frame);
 })();
-</script>
