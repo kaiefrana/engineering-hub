@@ -8,6 +8,7 @@ import Model from "@/components/Model";
 import Fireflies from "@/components/Fireflies";
 import Comments from "@/components/Comments";
 import { Grid } from "@/components/ui";
+import { requireAdmin } from "@/lib/session";
 
 export const revalidate = 0;
 
@@ -40,6 +41,7 @@ export default async function Detail({ params }: { params: Promise<{ slug: strin
     orderBy: [{ featured: "desc" }, { updatedAt: "desc" }],
   });
 
+  const admin = await requireAdmin().then(() => true).catch(() => false);
   const media = (p.media as any[]) ?? [];
   const lab =
     p.category === "AI"
@@ -180,6 +182,7 @@ export default async function Detail({ params }: { params: Promise<{ slug: strin
 
         <Comments
           slug={p.slug}
+          isAdmin={admin}
           initial={p.comments.map((c) => ({
             id: c.id,
             name: c.name,
