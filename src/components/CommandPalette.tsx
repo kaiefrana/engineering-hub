@@ -53,7 +53,7 @@ export default function CommandPalette() {
       style={{
         position: "fixed",
         inset: 0,
-        zIndex: 90,
+        zIndex: 9999,
         background: "rgba(10, 14, 10, 0.72)",
         backdropFilter: "blur(8px)",
         display: "grid",
