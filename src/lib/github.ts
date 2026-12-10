@@ -6,7 +6,7 @@ async function gh(path: string, token: string) {
   if (!r.ok) throw new Error(`GitHub ${r.status} for ${path}`);
   return r.json();
 }
-const eventMsg = (e: any) => e.type === "PushEvent" ? `Pushed ${e.payload?.size ?? 0} commit(s) to ${e.repo.name}` : e.type === "CreateEvent" ? `Created ${e.payload?.ref_type} in ${e.repo.name}` : e.type === "ReleaseEvent" ? `Released ${e.payload?.release?.tag_name} in ${e.repo.name}` : null;
+const eventMsg = (e: any) => e.type === "PushEvent" ? `Pushed to ${e.repo.name}` : e.type === "CreateEvent" ? `Created ${e.payload?.ref_type} in ${e.repo.name}` : e.type === "ReleaseEvent" ? `Released ${e.payload?.release?.tag_name} in ${e.repo.name}` : null;
 /** Pulls all PUBLIC repos you own, upserts them, drops ones deleted/made private, refreshes linked projects, stores recent activity. */
 export async function syncGithub() {
   const acc = await prisma.account.findFirst(); if (!acc) throw new Error("GitHub not connected");

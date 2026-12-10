@@ -42,7 +42,7 @@ export default async function Home() {
     ROBOTICS: "/robotics",
     MECHANICAL: "/robotics",
     ELECTRONICS: "/robotics",
-    SOFTWARE: "/projects?cat=SOFTWARE",
+    SOFTWARE: "/projects?category=SOFTWARE",
   };
   const domains = ct
     .map((x: any) => ({
