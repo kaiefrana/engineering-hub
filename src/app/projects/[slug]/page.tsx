@@ -5,6 +5,7 @@ import { prisma } from "@/lib/db";
 import { CAT, STATUS, fmt } from "@/lib/cat";
 import Markdown from "@/components/Markdown";
 import Model from "@/components/Model";
+import RepoExplorer from "@/components/RepoExplorer";
 import Fireflies from "@/components/Fireflies";
 import Comments from "@/components/Comments";
 import { Grid } from "@/components/ui";
@@ -152,6 +153,8 @@ export default async function Detail({ params }: { params: Promise<{ slug: strin
                 ))}
               </div>
             )}
+
+            {p.githubUrl && <RepoExplorer githubUrl={p.githubUrl} />}
 
             <div style={{ marginTop: 52, paddingTop: 36, borderTop: "1px solid rgba(210,225,200,.12)" }}>
               <h2 style={{ fontSize: 26, color: "#eef5e6", marginBottom: 24 }}>Build Progress & Logs</h2>
