@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -14,13 +15,31 @@ const NAV = [
 
 export default function Navbar() {
   const path = usePathname();
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y <= 40) {
+        setHidden(false);
+      } else if (y > lastY.current + 8 && y > 110) {
+        setHidden(true);
+      } else if (y < lastY.current - 6) {
+        setHidden(false);
+      }
+      lastY.current = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const openSearch = () => {
     window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true }));
   };
 
   return (
-    <header className="top">
+    <header className={`top ${hidden ? "nav-hidden" : "nav-visible"}`}>
       <div className="wrap">
         <Link href="/" className="brand" title="KAIEF Lab">
           <span className="brand-ico">⌘</span> KAIEF
@@ -41,22 +60,9 @@ export default function Navbar() {
         <button
           type="button"
           onClick={openSearch}
+          className="search-trigger"
           aria-label="Search"
           title="Search (Ctrl + K)"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: 38,
-            height: 38,
-            borderRadius: "50%",
-            border: "1px solid rgba(220,235,205,.22)",
-            background: "rgba(16,20,14,.65)",
-            color: "#c8f593",
-            cursor: "pointer",
-            marginLeft: 2,
-            transition: "all .2s ease",
-          }}
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="11" cy="11" r="8" />
