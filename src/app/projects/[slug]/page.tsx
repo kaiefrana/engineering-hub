@@ -43,6 +43,7 @@ export default async function Detail({ params }: { params: Promise<{ slug: strin
 
   const admin = await requireAdmin().then(() => true).catch(() => false);
   const media = (p.media as any[]) ?? [];
+  const models = media.filter((m) => m.type === "model");
   const lab =
     p.category === "AI"
       ? ["/ai", "AI Lab"]
@@ -50,6 +51,28 @@ export default async function Detail({ params }: { params: Promise<{ slug: strin
         ? ["/robotics", "Robotics Lab"]
         : ["/projects", "Projects"];
   const link = (u: string) => (/^https?:\/\//.test(u) ? u : "#");
+
+  const specDoc = [
+    `# ${p.title}`,
+    `Category: ${CAT[p.category]} | Status: ${STATUS[p.status]}`,
+    `Updated: ${fmt(p.updatedAt)}`,
+    p.tags.length ? `Tech Stack & Tags: ${p.tags.join(", ")}` : "",
+    p.githubUrl ? `Repository: ${p.githubUrl}` : "",
+    p.liveUrl ? `Live Demo: ${p.liveUrl}` : "",
+    "\n## Overview\n" + (p.summary || ""),
+    "\n## Engineering Details & Design Notes\n" + (p.body || "Documentation in progress."),
+    p.updates.length
+      ? "\n## Build Progress & Logs\n" + p.updates.map((u) => `- [${fmt(u.createdAt)}] ${u.title}: ${u.body}`).join("\n")
+      : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+  const specHref = `data:text/markdown;charset=utf-8,${encodeURIComponent(specDoc)}`;
+
+  const ghZipHref =
+    p.githubUrl && /^https?:\/\/github\.com\/[^/]+\/[^/]+/.test(p.githubUrl)
+      ? `${p.githubUrl.replace(/\/+$/, "").replace(/\.git$/, "")}/archive/refs/heads/main.zip`
+      : null;
 
   return (
     <div style={{ position: "relative" }}>
@@ -112,11 +135,19 @@ export default async function Detail({ params }: { params: Promise<{ slug: strin
                     ) : (
                       <img src={m.url} alt={m.caption ?? ""} loading="lazy" style={{ width: "100%", display: "block" }} />
                     )}
-                    {m.caption && (
-                      <figcaption className="m" style={{ padding: "10px 16px", fontSize: 12.5, color: "#b9e882", borderTop: "1px solid rgba(210,225,200,.1)" }}>
-                        {m.caption}
-                      </figcaption>
-                    )}
+                    <figcaption className="m" style={{ padding: "12px 16px", fontSize: 12.5, color: "#b9e882", borderTop: "1px solid rgba(210,225,200,.1)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
+                      <span>{m.caption || (m.type === "model" ? `3D CAD / GLB Model #${i + 1}` : `Project Asset #${i + 1}`)}</span>
+                      <a
+                        href={m.url}
+                        download={`${p.slug}-${m.type}-${i + 1}${m.type === "model" ? ".glb" : ""}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn"
+                        style={{ fontSize: 12, padding: "6px 12px", borderRadius: 8 }}
+                      >
+                        ⬇ Download {m.type === "model" ? "3D Model (.glb)" : "File"}
+                      </a>
+                    </figcaption>
                   </figure>
                 ))}
               </div>
@@ -149,6 +180,47 @@ export default async function Detail({ params }: { params: Promise<{ slug: strin
               <span style={{ display: "block", fontSize: 11, letterSpacing: ".1em", color: "rgba(210,225,200,.55)", marginBottom: 4 }}>STARTED</span>
               <span style={{ color: "#eef5e6", fontSize: 14 }}>{fmt(p.createdAt)}</span>
             </div>
+
+            <div style={{ borderTop: "1px solid rgba(210,225,200,.12)", paddingTop: 18 }}>
+              <span style={{ display: "block", fontSize: 11, letterSpacing: ".1em", color: "#b9e882", marginBottom: 10 }}>
+                PROJECT FILES & MODEL DOWNLOADS
+              </span>
+              <div style={{ display: "grid", gap: 10 }}>
+                <a
+                  className="btn f"
+                  href={specHref}
+                  download={`${p.slug}-details-and-specs.md`}
+                  style={{ display: "inline-block", textAlign: "center", fontSize: 12.5, padding: "9px 14px", borderRadius: 10 }}
+                >
+                  ⬇ Download Project Details
+                </a>
+                {models.map((m, idx) => (
+                  <a
+                    key={idx}
+                    className="btn"
+                    href={m.url}
+                    download={`${p.slug}-3d-model-${idx + 1}.glb`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ display: "inline-block", textAlign: "center", fontSize: 12.5, padding: "9px 14px", borderRadius: 10 }}
+                  >
+                    ⬇ Download 3D Model {models.length > 1 ? `#${idx + 1}` : "(.glb)"}
+                  </a>
+                ))}
+                {ghZipHref && (
+                  <a
+                    className="btn"
+                    href={ghZipHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ display: "inline-block", textAlign: "center", fontSize: 12.5, padding: "9px 14px", borderRadius: 10 }}
+                  >
+                    ⬇ Download Source Code (.zip)
+                  </a>
+                )}
+              </div>
+            </div>
+
             {p.githubUrl && (
               <div>
                 <span style={{ display: "block", fontSize: 11, letterSpacing: ".1em", color: "rgba(210,225,200,.55)", marginBottom: 6 }}>SOURCE CODE</span>
@@ -157,6 +229,7 @@ export default async function Detail({ params }: { params: Promise<{ slug: strin
                 </a>
               </div>
             )}
+
             {p.liveUrl && (
               <div>
                 <span style={{ display: "block", fontSize: 11, letterSpacing: ".1em", color: "rgba(210,225,200,.55)", marginBottom: 6 }}>LIVE DEMO</span>
@@ -165,12 +238,13 @@ export default async function Detail({ params }: { params: Promise<{ slug: strin
                 </a>
               </div>
             )}
+
             {p.tags.length > 0 && (
               <div>
-                <span style={{ display: "block", fontSize: 11, letterSpacing: ".1em", color: "rgba(210,225,200,.55)", marginBottom: 8 }}>TECH STACK</span>
+                <span style={{ display: "block", fontSize: 11, letterSpacing: ".1em", color: "rgba(210,225,200,.55)", marginBottom: 8 }}>TAGS</span>
                 <span className="tags" style={{ gap: 8 }}>
                   {p.tags.map((t) => (
-                    <Link key={t} className="tag" href={`/tags/${encodeURIComponent(t)}`} style={{ color: "#c8f593", borderColor: "rgba(185,232,130,.28)" }}>
+                    <Link key={t} className="tag" href={`/tags/${encodeURIComponent(t)}`}>
                       {t}
                     </Link>
                   ))}
@@ -194,8 +268,10 @@ export default async function Detail({ params }: { params: Promise<{ slug: strin
         {moreProjects.length > 0 && (
           <section className="sec" style={{ marginTop: 72, paddingTop: 40, borderTop: "1px solid rgba(210,225,200,.14)" }}>
             <div className="sech" style={{ marginBottom: 24 }}>
-              <h2 style={{ fontSize: 28, color: "#eef5e6" }}>Explore More Projects</h2>
-              <Link className="m" href="/projects" style={{ color: "#b9e882" }}>View all projects →</Link>
+              <h2 style={{ fontSize: 28, color: "#eef5e6" }}>Explore More</h2>
+              <Link className="m" href="/projects" style={{ color: "#b9e882" }}>
+                All projects →
+              </Link>
             </div>
             <Grid items={moreProjects} />
           </section>
