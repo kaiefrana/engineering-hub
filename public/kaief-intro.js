@@ -2,7 +2,7 @@
 (function () {
   var always = window.KAIEF_INTRO_ALWAYS;
   if (!always) {
-    if (location.pathname.indexOf('/admin') === 0) return;
+    if (location.pathname.indexOf('/admin') === 0) { document.documentElement.classList.add('kaief-seen'); return; }
     try {
       if (sessionStorage.getItem('kaiefIntro')) { document.documentElement.classList.add('kaief-seen'); return; } if(false) return;
       sessionStorage.setItem('kaiefIntro', '1');
