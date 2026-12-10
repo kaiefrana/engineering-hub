@@ -7,7 +7,9 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
   if (!(await limit(`comment:${ip(req)}`, 20, 600))) {
     return Response.json({ error: "Too many comments, try again shortly." }, { status: 429 });
   }
-  const body = await req.json().catch(() => ({}));
+  const raw = await req.json().catch(() => null);
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return Response.json({ error: "Invalid request body." }, { status: 400 });
+  const body = raw as Record<string, unknown>;
   // Honeypot spam trap: bots fill hidden 'website' field, humans leave it blank
   if (typeof body.website === "string" && body.website.trim().length > 0) {
     return Response.json({ ok: true }, { status: 201 });

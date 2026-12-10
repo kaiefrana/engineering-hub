@@ -163,7 +163,7 @@ export default async function Home() {
         <section className="sec" style={{ marginBottom: 90 }}>
           <div className="sech">
             <h2>From GitHub</h2>
-            <a className="m acc" href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+            <a className="m acc" href={owner?.login ? `https://github.com{owner.login}` : "https://github.com"} target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
           </div>
           <SectionAnim kind="stream" tag="Open Source · Synced" label="COMMIT STREAM" />
           {repos.length > 0 && repos.map((r) => <RepoRow key={r.id} r={r} />)}
