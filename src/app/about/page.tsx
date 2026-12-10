@@ -42,6 +42,7 @@ export default async function About() {
         </p>
 
         <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 24 }}>
+          <a className="btn f" href="/cv.pdf" download="Kaief_Rana_CV.pdf">Download CV ↓</a>
           {p.email && (
             <a className="btn f" href={`mailto:${p.email}`}>
               ✉ {p.email}
