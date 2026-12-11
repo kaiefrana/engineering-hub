@@ -342,3 +342,5 @@
   }
   requestAnimationFrame(frame);
 })();
+
+window.addEventListener('beforeunload',function(){try{sessionStorage.removeItem('kaiefIntro')}catch(e){}});
