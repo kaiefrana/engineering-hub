@@ -343,4 +343,4 @@
   requestAnimationFrame(frame);
 })();
 
-window.addEventListener('beforeunload',function(){try{sessionStorage.removeItem('kaiefIntro')}catch(e){}});
+(function(){if(location.pathname.indexOf('/admin')===0)return;var lastAct=Date.now();function bump(){lastAct=Date.now();try{localStorage.setItem('kaiefIntroAt',String(lastAct))}catch(e){}}['mousemove','keydown','click','scroll','touchstart'].forEach(function(ev){window.addEventListener(ev,bump,{passive:true})});setInterval(function(){if(Date.now()-lastAct>300000){try{sessionStorage.removeItem('kaiefIntro');localStorage.removeItem('kaiefIntroAt')}catch(e){}location.reload()}},15000);document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-lastAct>300000){try{sessionStorage.removeItem('kaiefIntro');localStorage.removeItem('kaiefIntroAt')}catch(e){}location.reload()}})})();
