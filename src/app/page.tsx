@@ -107,7 +107,7 @@ export default async function Home() {
             <Link className="btn f" href="/projects">Explore projects</Link>
             <Link className="btn" href="/ai">AI Lab</Link>
             <Link className="btn" href="/robotics">Robotics Lab</Link>
-            <a className="btn" href="/cv.pdf" download="Kaief_Rana_CV.pdf">Download CV ↓</a>
+            <a className="btn" href="/cv.pdf" target="_blank" rel="noopener noreferrer">View CV ?</a>
           </p>
         </div>
 
