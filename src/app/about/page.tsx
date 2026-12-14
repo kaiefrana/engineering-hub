@@ -35,7 +35,7 @@ export default async function About() {
         }}
       >
         <p className="m acc" style={{ fontSize: 11, letterSpacing: ".12em" }}>
-          GET IN TOUCH Â· DIRECT CHANNELS
+          GET IN TOUCH · DIRECT CHANNELS
         </p>
         <h2 style={{ fontSize: 30, color: "#f0eee6", marginTop: 6 }}>Contact</h2>
         <p className="dim" style={{ marginTop: 10, maxWidth: 620, fontSize: 16.5 }}>
@@ -43,23 +43,23 @@ export default async function About() {
         </p>
 
         <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 24 }}>
-          <a className="btn f" href="/cv.pdf" target="_blank" rel="noopener noreferrer">View CV ?</a>
+          <a className="btn f" href="/cv.pdf" target="_blank" rel="noopener noreferrer">View CV ↗</a>
           {p.email && (
             <a className="btn f" href={`mailto:${p.email}`}>
               â {p.email}
             </a>
           )}
           <a className="btn" href={ghUrl} target="_blank" rel="noopener noreferrer">
-            GitHub â
+             ↗
           </a>
           {p.linkedinUrl && (
             <a className="btn" href={p.linkedinUrl} target="_blank" rel="noopener noreferrer">
-              LinkedIn â
+               ↗
             </a>
           )}
           {p.xUrl && (
             <a className="btn" href={p.xUrl} target="_blank" rel="noopener noreferrer">
-              X / Twitter â
+               ↗
             </a>
           )}
         </div>
