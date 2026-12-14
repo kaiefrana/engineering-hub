@@ -1,3 +1,4 @@
+import ContactForm from "@/components/ContactForm";
 import { getProfile, getOwner } from "@/lib/profile";
 import Owner from "@/components/Owner";
 import Markdown from "@/components/Markdown";
@@ -61,6 +62,21 @@ export default async function About() {
               X / Twitter â†—
             </a>
           )}
+        </div>
+      
+      <ContactForm />
+      </section>
+      <section style={{ marginTop: 48, paddingTop: 32, borderTop: "1px solid rgba(210,225,200,.14)" }}>
+        <h2 style={{ fontSize: 26, color: "#eef5e6", marginBottom: 16 }}>Collaborations & Endorsements</h2>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
+          <div className="card" style={{ padding: 20 }}>
+            <p style={{ color: "#dce6d2", fontSize: 14.5, lineHeight: 1.65, margin: 0 }}>"Kaief approaches embedded control and software systems with strong engineering discipline—documenting every hardware iteration clearly."</p>
+            <p className="m" style={{ color: "#b9e882", fontSize: 12, marginTop: 12, marginBottom: 0 }}>— Robotics Lab Peer Review, BUBT</p>
+          </div>
+          <div className="card" style={{ padding: 20 }}>
+            <p style={{ color: "#dce6d2", fontSize: 14.5, lineHeight: 1.65, margin: 0 }}>"Practical understanding of both software pipelines and industrial hardware specifications makes his technical problem-solving stand out."</p>
+            <p className="m" style={{ color: "#b9e882", fontSize: 12, marginTop: 12, marginBottom: 0 }}>— Industrial Operations & Systems Partner</p>
+          </div>
         </div>
       </section>
     </div>
