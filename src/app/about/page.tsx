@@ -4,8 +4,8 @@ import ContactForm from "@/components/ContactForm";
 export const revalidate = 0;
 
 export default async function About() {
-  const p = await prisma.profile.findFirst();
-  const ghUrl = (p as Record<string, string | null> | null)?.github || "https://github.com";
+  const p = (await prisma.profile.findFirst()) as Record<string, string | null> | null;
+  const ghUrl = p?.github || "https://github.com";
 
   return (
     <div className="wrap page" style={{ maxWidth: 920 }}>
